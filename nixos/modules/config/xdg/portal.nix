@@ -143,7 +143,16 @@ in
       ];
 
       services.dbus.packages = packages;
-      systemd.packages = packages;
+      systemd = {
+        packages = packages;
+        user.services = {
+          xdg-desktop-portal = {
+            environment = {
+              XDG_DATA_DIRS = "${config.system.path}/share";
+            };
+          };
+        };
+      };
 
       environment = {
         systemPackages = packages ++ cfg.configPackages;
