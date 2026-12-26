@@ -189,7 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gnome-shell}"
-      --set GNOME_SESSION "${gnome-session}/bin/gnome-session"
+      --set PHOSH_SESSION_BIN "${gnome-session}/bin/gnome-session"
     )
   '';
 
