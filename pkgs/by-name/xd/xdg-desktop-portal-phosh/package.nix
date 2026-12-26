@@ -50,6 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     cp -rf ${phosh-file-selector.src} subprojects/pfs
     chmod +w -R subprojects/pfs # Allow patches for subprojects to work
+
+    substituteInPlace data/xdg-desktop-portal-phosh.service.in --replace-fail "@libexecdir@/@executablename@" "@libexecdir@/@executablename@ --verbose"
+    substituteInPlace data/xdg-desktop-portal-phrosh.service.in --replace-fail "@LIBEXEC_DIR@/@EXE_NAME@" "@LIBEXEC_DIR@/@EXE_NAME@ --verbose"
   '';
 
   outputs = [

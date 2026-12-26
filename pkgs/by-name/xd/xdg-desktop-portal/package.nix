@@ -166,6 +166,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     patchShebangs src/generate-method-info.py
     patchShebangs tests/run-test.sh
+
+    # TMP
+    substituteInPlace src/xdg-desktop-portal.service.in --replace-fail "@libexecdir@/xdg-desktop-portal" "@libexecdir@/xdg-desktop-portal --verbose"
   '';
 
   preCheck = lib.optionalString finalAttrs.finalPackage.doCheck ''
